@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 
 let sql;
@@ -48,7 +49,7 @@ export async function ensureSchema() {
         ["Pizza Tout Garnie 12”","Pizza","Sauce tomate, mozzarella, pepperoni, champignons et poivron vert.",2300,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Pizza Végétarienne 12”","Pizza","Sauce tomate, mozzarella, champignons, poivron vert, oignons et olives noires.",2550,"https://media.restodata.ca/_restoimages/19/20130-photo353.jpg"],
         ["Carrera’s Cheeseburger","Burgers","Deux galettes smashées, sauce Carrera, fromage, oignons et cornichons.",1299,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
-        ["Carrera’s Burger","Burgers","Deux galettes smashées, sauce Carrera, oignons et cornichons.",1100,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
+        ["Carrera’s Burger","Burgers","Deux galettes smashées, sauce Carrera, oignons et cornichons.",1100,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Bacon Cheeseburger","Burgers","Cheeseburger avec bacon.",1699,"https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcover%2Cwidth%3D600%2Cheight%3D400%2Cformat%3Dauto%2Cquality%3D80/https%3A/doordash-static.s3.amazonaws.com/media/store/header/1776d1b6-610b-4bf8-af1c-a41aba20a427.jpg"],
         ["Turbo Cheeseburger","Burgers","Bœuf, fromage américain, laitue, tomate, oignon, cornichons et sauce thousand island.",1699,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
         ["Turbo Burger","Burgers","Bœuf, laitue, tomates, oignons, cornichons et sauce thousand island.",1499,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7"],
@@ -61,7 +62,7 @@ export async function ensureSchema() {
         ["Spicy Honey","À-côtés","Miel épicé.",250,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Nutella Cup","Desserts","Trempette Nutella.",250,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Poutine régulière","Poutines","Frites, fromage en grains et sauce brune classique.",1050,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
-        ["Poutine large","Poutines","Frites, fromage en grains et sauce brune classique.",1400,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
+        ["Poutine large","Poutines","Frites, fromage en grains et sauce brune classique.",1400,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7f9b7.jpeg"],
         ["Grande Poutine Smash","Poutines","Frites, fromage en grains, bœuf haché, oignons caramélisés, cornichons et sauce Carrera.",2000,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Coca-Cola 16 oz","Boissons","Boisson gazeuse.",350,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Diet Coke 16 oz","Boissons","Boisson gazeuse sans sucre.",350,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
@@ -88,8 +89,9 @@ export async function ensureSchema() {
       const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v3'`;
       if (!migration.length) {
         for (const [name, category, description, price, image] of items) {
-          await q`INSERT INTO menu_items (name,category,description,price_cents,image_url,available)
-            SELECT ${name},${category},${description},${price},${image},true
+          const id = randomUUID();
+          await q`INSERT INTO menu_items (id,name,category,description,price_cents,image_url,available)
+            SELECT ${id},${name},${category},${description},${price},${image},true
             WHERE NOT EXISTS (SELECT 1 FROM menu_items WHERE lower(menu_items.name)=lower(${name}))`;
           await q`UPDATE menu_items SET category=${category},description=${description},price_cents=${price},image_url=${image}
             WHERE lower(name)=lower(${name})`;
