@@ -34,12 +34,15 @@ export async function POST(req) {
       qty: quantities.get(String(item.id)),
       price_cents: Number(item.price_cents)
     }));
-    const total = safeItems.reduce((sum, item) => sum + item.qty * item.price_cents, 0);
+    const subtotal = safeItems.reduce((sum, item) => sum + item.qty * item.price_cents, 0);
+    const gst = Math.round(subtotal * 0.05);
+    const qst = Math.round(subtotal * 0.09975);
+    const total = subtotal + gst + qst;
     const rows = await db()`INSERT INTO orders
       (customer_name,name,phone,email,fulfillment,order_type,address,items,total_cents,status,instructions,notes)
       VALUES (${name},${name},${phone},${email},${type},${type},${address},${JSON.stringify(safeItems)},${total},'new',${notes},${notes})
       RETURNING id`;
-    return Response.json({ ok: true, id: rows[0]?.id }, { status: 201 });
+    return Response.json({ ok: true, id: rows[0]?.id, subtotal_cents: subtotal, gst_cents: gst, qst_cents: qst, total_cents: total }, { status: 201 });
   } catch (error) {
     console.error("[orders] POST failed", error);
     return Response.json({ error: "Impossible d’enregistrer la commande. Réessaie ou appelle le restaurant." }, { status: 503 });
