@@ -85,7 +85,7 @@ export async function ensureSchema() {
         ["Thé","Café","Sélection de thé.",475,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
         ["Freddo Espresso Vanille","Café","Espresso grec à la vanille, fouetté sur glace.",675,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"]
       ];
-      const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v1'`;
+      const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v2'`;
       if (!migration.length) {
         const payload = items.map(([name,category,description,price,image]) => ({name,category,description,price,image}));
         const json = JSON.stringify(payload);
