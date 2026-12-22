@@ -18,6 +18,7 @@ export async function ensureSchema() {
         category TEXT NOT NULL DEFAULT 'Menu', price_cents INTEGER NOT NULL DEFAULT 0,
         available BOOLEAN NOT NULL DEFAULT TRUE, image_url TEXT NOT NULL DEFAULT ''
       )`;
+      await q`CREATE TABLE IF NOT EXISTS app_migrations (version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
       await q`CREATE TABLE IF NOT EXISTS orders (
         id BIGSERIAL PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL DEFAULT '',
         order_type TEXT NOT NULL DEFAULT 'pickup', address TEXT NOT NULL DEFAULT '',
@@ -80,12 +81,18 @@ export async function ensureSchema() {
         ["Macchiato","Café","Espresso surmonté d’une touche de mousse de lait.",575,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
         ["Freddo Espresso Vanille","Café","Espresso grec à la vanille, fouetté sur glace.",675,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"]
       ];
-      for (const [name,category,description,price,image] of items) {
+      const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v1'`;
+      if (!migration.length) {
+        const payload = items.map(([name,category,description,price,image]) => ({name,category,description,price,image}));
+        const json = JSON.stringify(payload);
         await q`INSERT INTO menu_items (name,category,description,price_cents,image_url,available)
-          SELECT ${name},${category},${description},${price},${image},true
-          WHERE NOT EXISTS (SELECT 1 FROM menu_items WHERE lower(name)=lower(${name}))`;
-        await q`UPDATE menu_items SET category=${category},description=${description},price_cents=${price},image_url=${image}
-          WHERE lower(name)=lower(${name})`;
+          SELECT x.name,x.category,x.description,x.price,x.image,true
+          FROM jsonb_to_recordset(${json}::jsonb) AS x(name text,category text,description text,price integer,image text)
+          WHERE NOT EXISTS (SELECT 1 FROM menu_items m WHERE lower(m.name)=lower(x.name))`;
+        await q`UPDATE menu_items m SET category=x.category,description=x.description,price_cents=x.price,image_url=x.image
+          FROM jsonb_to_recordset(${json}::jsonb) AS x(name text,category text,description text,price integer,image text)
+          WHERE lower(m.name)=lower(x.name)`;
+        await q`INSERT INTO app_migrations (version) VALUES ('full-menu-v1') ON CONFLICT DO NOTHING`;
       }
     })().catch((err) => { schemaPromise = undefined; throw err; });
   }
