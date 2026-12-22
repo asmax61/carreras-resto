@@ -6,7 +6,10 @@ export default function Home(){
  useEffect(()=>{fetch("/api/menu").then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Menu temporairement indisponible.");setMenu(Array.isArray(d)?d:[])}).catch(e=>setMessage(e.message)).finally(()=>setMenuLoaded(true))},[]);
  const categories=useMemo(()=>["Tout",...new Set(menu.map(x=>x.category))],[menu]);
  const shown=category==="Tout"?menu:menu.filter(x=>x.category===category);
- const subtotal=cart.reduce((s,x)=>s+x.price_cents*x.qty,0);\n const gst=Math.round(subtotal*0.05);\n const qst=Math.round(subtotal*0.09975);\n const total=subtotal+gst+qst;
+ const subtotal=cart.reduce((s,x)=>s+x.price_cents*x.qty,0);
+ const gst=Math.round(subtotal*0.05);
+ const qst=Math.round(subtotal*0.09975);
+ const total=subtotal+gst+qst;
  function changeQty(id,delta){setCart(c=>c.map(x=>x.id===id?{...x,qty:x.qty+delta}:x).filter(x=>x.qty>0))}
  function add(item){setCart(c=>{const i=c.findIndex(x=>x.id===item.id);if(i<0)return [...c,{...item,qty:1}];return c.map((x,j)=>j===i?{...x,qty:x.qty+1}:x)})}
  async function order(e){
