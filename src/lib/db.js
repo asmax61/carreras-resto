@@ -87,15 +87,13 @@ export async function ensureSchema() {
       ];
       const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v3'`;
       if (!migration.length) {
-        const payload = items.map(([name,category,description,price,image]) => ({name,category,description,price,image}));
-        const json = JSON.stringify(payload);
-        await q`INSERT INTO menu_items (name,category,description,price_cents,image_url,available)
-          SELECT x.name,x.category,x.description,x.price,x.image,true
-          FROM jsonb_to_recordset(${json}::jsonb) AS x(name text,category text,description text,price integer,image text)
-          WHERE NOT EXISTS (SELECT 1 FROM menu_items m WHERE lower(m.name)=lower(x.name))`;
-        await q`UPDATE menu_items m SET category=x.category,description=x.description,price_cents=x.price,image_url=x.image
-          FROM jsonb_to_recordset(${json}::jsonb) AS x(name text,category text,description text,price integer,image text)
-          WHERE lower(m.name)=lower(x.name)`;
+        for (const [name, category, description, price, image] of items) {
+          await q`INSERT INTO menu_items (name,category,description,price_cents,image_url,available)
+            SELECT ${name},${category},${description},${price},${image},true
+            WHERE NOT EXISTS (SELECT 1 FROM menu_items WHERE lower(menu_items.name)=lower(${name}))`;
+          await q`UPDATE menu_items SET category=${category},description=${description},price_cents=${price},image_url=${image}
+            WHERE lower(name)=lower(${name})`;
+        }
         const legacyPairs = [
           {old_name:"Poutine",canonical_name:"Poutine régulière"},
           {old_name:"Burger Turbo",canonical_name:"Turbo Burger"},
@@ -109,10 +107,13 @@ export async function ensureSchema() {
           {old_name:"NESTEA ICE TEA",canonical_name:"Nestea Ice Tea"},
           {old_name:"Latté glacé",canonical_name:"Latte glacé"}
         ];
-        await q`DELETE FROM menu_items old USING
-          jsonb_to_recordset(${JSON.stringify(legacyPairs)}::jsonb) AS x(old_name text,canonical_name text),
-          menu_items fresh
-          WHERE lower(old.name)=lower(x.old_name) AND lower(fresh.name)=lower(x.canonical_name) AND old.id<>fresh.id`;
+        for (const pair of legacyPairs) {
+          await q`DELETE FROM menu_items old
+            USING menu_items fresh
+            WHERE lower(old.name)=lower(${pair.old_name})
+              AND lower(fresh.name)=lower(${pair.canonical_name})
+              AND old.id<>fresh.id`;
+        }
         await q`INSERT INTO app_migrations (version) VALUES ('full-menu-v3') ON CONFLICT DO NOTHING`;
       }
     })().catch((err) => { schemaPromise = undefined; throw err; });
