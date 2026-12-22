@@ -35,8 +35,10 @@ export async function POST(req) {
       price_cents: Number(item.price_cents)
     }));
     const total = safeItems.reduce((sum, item) => sum + item.qty * item.price_cents, 0);
-    const rows = await db()`INSERT INTO orders (name,phone,email,order_type,address,items,total_cents,status,notes)
-      VALUES (${name},${phone},${email},${type},${address},${JSON.stringify(safeItems)},${total},'new',${notes}) RETURNING id`;
+    const rows = await db()`INSERT INTO orders
+      (customer_name,name,phone,email,fulfillment,order_type,address,items,total_cents,status,instructions,notes)
+      VALUES (${name},${name},${phone},${email},${type},${type},${address},${JSON.stringify(safeItems)},${total},'new',${notes},${notes})
+      RETURNING id`;
     return Response.json({ ok: true, id: rows[0]?.id }, { status: 201 });
   } catch (error) {
     console.error("[orders] POST failed", error);
