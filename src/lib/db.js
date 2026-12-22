@@ -47,10 +47,10 @@ export async function ensureSchema() {
         ["Pizza Carnivore 12”","Pizza","Sauce tomate, mozzarella, pepperoni, bacon et bœuf haché.",2900,"https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcover%2Cwidth%3D600%2Cheight%3D400%2Cformat%3Dauto%2Cquality%3D80/https%3A/doordash-static.s3.amazonaws.com/media/store/header/1776d1b6-610b-4bf8-af1c-a41aba20a427.jpg"],
         ["Pizza Tout Garnie 12”","Pizza","Sauce tomate, mozzarella, pepperoni, champignons et poivron vert.",2300,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Pizza Végétarienne 12”","Pizza","Sauce tomate, mozzarella, champignons, poivron vert, oignons et olives noires.",2550,"https://media.restodata.ca/_restoimages/19/20130-photo353.jpg"],
-        ["Carrera’s Cheeseburger","Burgers","Deux galettes smashées, sauce Carrera, fromage, oignons et cornichons.",1299,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7.jpg"],
-        ["Carrera’s Burger","Burgers","Deux galettes smashées, sauce Carrera, oignons et cornichons.",1100,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7.jpg"],
+        ["Carrera’s Cheeseburger","Burgers","Deux galettes smashées, sauce Carrera, fromage, oignons et cornichons.",1299,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
+        ["Carrera’s Burger","Burgers","Deux galettes smashées, sauce Carrera, oignons et cornichons.",1100,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
         ["Bacon Cheeseburger","Burgers","Cheeseburger avec bacon.",1699,"https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcover%2Cwidth%3D600%2Cheight%3D400%2Cformat%3Dauto%2Cquality%3D80/https%3A/doordash-static.s3.amazonaws.com/media/store/header/1776d1b6-610b-4bf8-af1c-a41aba20a427.jpg"],
-        ["Turbo Cheeseburger","Burgers","Bœuf, fromage américain, laitue, tomate, oignon, cornichons et sauce thousand island.",1699,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7.jpg"],
+        ["Turbo Cheeseburger","Burgers","Bœuf, fromage américain, laitue, tomate, oignon, cornichons et sauce thousand island.",1699,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
         ["Turbo Burger","Burgers","Bœuf, laitue, tomates, oignons, cornichons et sauce thousand island.",1499,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7"],
         ["Combo Carrera’s Cheeseburger","Combos","Cheeseburger Carrera avec accompagnement et boisson.",2100,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Combo Turbo Cheeseburger","Combos","Turbo Cheeseburger avec accompagnement et boisson.",2500,"https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcover%2Cwidth%3D600%2Cheight%3D400%2Cformat%3Dauto%2Cquality%3D80/https%3A/doordash-static.s3.amazonaws.com/media/store/header/1776d1b6-610b-4bf8-af1c-a41aba20a427.jpg"],
@@ -58,8 +58,8 @@ export async function ensureSchema() {
         ["Rondelles d’oignons","À-côtés","Rondelles d’oignons panées et croustillantes.",700,"https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcover%2Cwidth%3D600%2Cheight%3D400%2Cformat%3Dauto%2Cquality%3D80/https%3A/doordash-static.s3.amazonaws.com/media/store/header/1776d1b6-610b-4bf8-af1c-a41aba20a427.jpg"],
         ["Frites beurre à l’ail","À-côtés","Frites avec beurre à l’ail.",1100,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Croquettes de poulet et frites","À-côtés","Croquettes de poulet servies avec des frites.",1650,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
-        ["Spicy Honey","À-côtés","Miel épicé.",250,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7.jpg"],
-        ["Nutella Cup","Desserts","Trempette Nutella.",250,"https://static.where-e.com/Canada/Carrera-S-Resto_f97624b6ec835aa25881e6ddec7f3fa7.jpg"],
+        ["Spicy Honey","À-côtés","Miel épicé.",250,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
+        ["Nutella Cup","Desserts","Trempette Nutella.",250,"https://tb-static.uber.com/prod/image-proc/processed_images/86a39bc0686339f2de3ac4c68f025730/c67fc65e9b4e16a553eb7574fba090f1.jpeg"],
         ["Poutine régulière","Poutines","Frites, fromage en grains et sauce brune classique.",1050,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Poutine large","Poutines","Frites, fromage en grains et sauce brune classique.",1400,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
         ["Grande Poutine Smash","Poutines","Frites, fromage en grains, bœuf haché, oignons caramélisés, cornichons et sauce Carrera.",2000,"https://tb-static.uber.com/prod/image-proc/processed_images/3c20595da31feff38accc8ec416cbd77/db809eadd12d21eb61044e0f3bf7c9b7.jpeg"],
@@ -85,7 +85,7 @@ export async function ensureSchema() {
         ["Thé","Café","Sélection de thé.",475,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
         ["Freddo Espresso Vanille","Café","Espresso grec à la vanille, fouetté sur glace.",675,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"]
       ];
-      const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v2'`;
+      const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v3'`;
       if (!migration.length) {
         const payload = items.map(([name,category,description,price,image]) => ({name,category,description,price,image}));
         const json = JSON.stringify(payload);
@@ -113,7 +113,7 @@ export async function ensureSchema() {
           jsonb_to_recordset(${JSON.stringify(legacyPairs)}::jsonb) AS x(old_name text,canonical_name text),
           menu_items fresh
           WHERE lower(old.name)=lower(x.old_name) AND lower(fresh.name)=lower(x.canonical_name) AND old.id<>fresh.id`;
-        await q`INSERT INTO app_migrations (version) VALUES ('full-menu-v2') ON CONFLICT DO NOTHING`;
+        await q`INSERT INTO app_migrations (version) VALUES ('full-menu-v3') ON CONFLICT DO NOTHING`;
       }
     })().catch((err) => { schemaPromise = undefined; throw err; });
   }
