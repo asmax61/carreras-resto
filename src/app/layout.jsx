@@ -1,0 +1,1 @@
+import "./globals.css";export const metadata={title:"Carrera’s Pizza Burger Cafe",description:"Commandez vos pizzas et burgers chez Carrera’s à Laval."};export default function RootLayout({children}){return <html lang="fr"><body>{children}</body></html>}
