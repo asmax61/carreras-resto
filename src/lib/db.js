@@ -96,7 +96,24 @@ export async function ensureSchema() {
         await q`UPDATE menu_items m SET category=x.category,description=x.description,price_cents=x.price,image_url=x.image
           FROM jsonb_to_recordset(${json}::jsonb) AS x(name text,category text,description text,price integer,image text)
           WHERE lower(m.name)=lower(x.name)`;
-        await q`INSERT INTO app_migrations (version) VALUES ('full-menu-v1') ON CONFLICT DO NOTHING`;
+        const legacyPairs = [
+          {old_name:"Poutine",canonical_name:"Poutine régulière"},
+          {old_name:"Burger Turbo",canonical_name:"Turbo Burger"},
+          {old_name:"Combo Cheeseburger de Carrera’s",canonical_name:"Combo Carrera’s Cheeseburger"},
+          {old_name:"Carrera's Cheeseburger Combo",canonical_name:"Combo Carrera’s Cheeseburger"},
+          {old_name:"Turbo Cheeseburger Combo",canonical_name:"Combo Turbo Cheeseburger"},
+          {old_name:"Coca Cola 16oz",canonical_name:"Coca-Cola 16 oz"},
+          {old_name:"DIET COKE 16oz",canonical_name:"Diet Coke 16 oz"},
+          {old_name:"SPRITE 16oz",canonical_name:"Sprite 16 oz"},
+          {old_name:"FANTA 16oz",canonical_name:"Fanta 16 oz"},
+          {old_name:"NESTEA ICE TEA",canonical_name:"Nestea Ice Tea"},
+          {old_name:"Latté glacé",canonical_name:"Latte glacé"}
+        ];
+        await q`DELETE FROM menu_items old USING
+          jsonb_to_recordset(${JSON.stringify(legacyPairs)}::jsonb) AS x(old_name text,canonical_name text),
+          menu_items fresh
+          WHERE lower(old.name)=lower(x.old_name) AND lower(fresh.name)=lower(x.canonical_name) AND old.id<>fresh.id`;
+        await q`INSERT INTO app_migrations (version) VALUES ('full-menu-v2') ON CONFLICT DO NOTHING`;
       }
     })().catch((err) => { schemaPromise = undefined; throw err; });
   }
