@@ -79,6 +79,10 @@ export async function ensureSchema() {
         ["Freddo Cappuccino","Café","Espresso grec fouetté sur glace avec mousse froide.",700,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
         ["Latte glacé","Café","Espresso mélangé au lait froid et servi sur glace.",680,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
         ["Macchiato","Café","Espresso surmonté d’une touche de mousse de lait.",575,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
+        ["Americano","Café","Espresso allongé à l’eau chaude.",460,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
+        ["Double Cappuccino","Café","Double cappuccino avec lait chaud et mousse crémeuse.",575,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
+        ["Chocolat chaud","Café","Boisson chaude au chocolat.",700,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
+        ["Thé","Café","Sélection de thé.",475,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"],
         ["Freddo Espresso Vanille","Café","Espresso grec à la vanille, fouetté sur glace.",675,"https://static.where-e.com/Canada/Carrera-S-Resto_7e66563bb6f87b891ee737082aacbc68.jpg"]
       ];
       const migration = await q`SELECT version FROM app_migrations WHERE version='full-menu-v1'`;
