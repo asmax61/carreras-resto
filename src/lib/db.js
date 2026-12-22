@@ -1,0 +1,1 @@
+import postgres from "postgres";let sql;export function db(){if(!process.env.DATABASE_URL)throw new Error("DATABASE_URL manquant");if(!sql)sql=postgres(process.env.DATABASE_URL,{max:5,ssl:"require"});return sql}
