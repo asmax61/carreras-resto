@@ -46,6 +46,32 @@ export async function ensureSchema() {
       await q`ALTER TABLE orders ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new'`;
       await q`ALTER TABLE orders ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT ''`;
       await q`ALTER TABLE orders ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`;
+
+      await q.unsafe(`INSERT INTO menu_items (name,category,price_cents,available)
+        SELECT seed.name,seed.category,seed.price_cents,true
+        FROM (VALUES
+          ('Pizza Au Pepperoni 12”','Pizza',2600),
+          ('Carrera’s Cheeseburger','Burgers',1300),
+          ('Bacon Cheeseburger','Burgers',1700),
+          ('Turbo Cheeseburger','Burgers',1700),
+          ('Poutine','Poutine',1100),
+          ('Pizza Au Fromage 12”','Pizza',2100),
+          ('Pizza Carnivore 12”','Pizza',2900),
+          ('Combo Cheeseburger de Carrera’s','Combos',2100),
+          ('Frites Beurre à l’Ail','À-côtés',1100),
+          ('Grande Poutine Smash','Poutine',2000),
+          ('Pizza Végétarienne 12”','Pizza',2600),
+          ('Turbo Cheeseburger Combo','Combos',2500),
+          ('Croquettes De Poulet et Frites','À-côtés',1700),
+          ('Freddo Cappuccino','Café',700),
+          ('Burger Turbo','Burgers',1500),
+          ('Coca Cola 16oz','Boissons',400),
+          ('DIET COKE 16oz','Boissons',400),
+          ('SPRITE 16oz','Boissons',400),
+          ('FANTA 16oz','Boissons',400),
+          ('NESTEA ICE TEA','Boissons',400)
+        ) AS seed(name,category,price_cents)
+        WHERE NOT EXISTS (SELECT 1 FROM menu_items)`);
     })().catch((err) => { schemaPromise = undefined; throw err; });
   }
   return schemaPromise;
